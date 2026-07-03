@@ -2,14 +2,15 @@ package ma.enset.digitalbanking.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 import ma.enset.digitalbanking.enums.OperationType;
 
 import java.util.Date;
 
 @Entity
-@Data @NoArgsConstructor @AllArgsConstructor
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class AccountOperation {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -3,13 +3,14 @@ package ma.enset.digitalbanking.entities;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 
 @Entity
 @DiscriminatorValue("SAVE")
-@Data @NoArgsConstructor @AllArgsConstructor
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class SavingAccount extends BankAccount {
   private double interestRate;
 }

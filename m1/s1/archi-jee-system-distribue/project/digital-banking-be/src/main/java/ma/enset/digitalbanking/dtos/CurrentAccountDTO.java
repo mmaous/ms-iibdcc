@@ -1,11 +1,12 @@
 package ma.enset.digitalbanking.dtos;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import ma.enset.digitalbanking.enums.AccountStatus;
 
 import java.util.Date;
 
-@Data
+@Getter @Setter
 public class CurrentAccountDTO extends BankAccountDTO {
   private String id;
   private double balance;

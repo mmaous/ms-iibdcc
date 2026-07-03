@@ -1,7 +1,8 @@
 package ma.enset.digitalbanking.dtos;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter @Setter
 public class DebitDTO {
     private String accountId;
     private double amount;

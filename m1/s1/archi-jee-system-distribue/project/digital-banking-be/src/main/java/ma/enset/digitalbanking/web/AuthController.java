@@ -1,7 +1,6 @@
 package ma.enset.digitalbanking.web;
 
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import ma.enset.digitalbanking.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,13 +30,14 @@ public class AuthController {
     }
 }
 
-@Data
+@Getter @Setter
 class LoginRequest {
     private String username;
     private String password;
 }
 
-@Data
+@Getter @Setter
+@AllArgsConstructor
 class TokenResponse {
     private final String token;
 }

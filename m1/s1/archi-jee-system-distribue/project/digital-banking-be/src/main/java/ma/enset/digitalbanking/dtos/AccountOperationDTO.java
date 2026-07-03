@@ -1,11 +1,12 @@
 package ma.enset.digitalbanking.dtos;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import ma.enset.digitalbanking.enums.OperationType;
 
 import java.util.Date;
 
-@Data
+@Getter @Setter
 public class AccountOperationDTO {
   private Long id;
   private Date operationDate;

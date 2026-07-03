@@ -1,0 +1,1 @@
+Welcome to Digital Banking. The maximum overdraft limit for a Current Account is 5000 MAD. The standard interest rate for a Saving Account is 3.5%. The fee for an internal transfer is 0 MAD. The fee for an external transfer is 20 MAD.
