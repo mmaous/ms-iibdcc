@@ -2,6 +2,7 @@ package com.ebank.msebank.entities;
 
 import com.ebank.msebank.enums.AccountStatus;
 import com.ebank.msebank.enums.AccountType;
+import com.ebank.msebank.models.Customer;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
@@ -22,6 +23,9 @@ public class Account {
     @Enumerated(EnumType.STRING)
     private AccountStatus status;
     private String customerId;
+
+    @Transient
+    private Customer customer;
 
     @OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

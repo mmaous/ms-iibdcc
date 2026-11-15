@@ -13,6 +13,7 @@ import com.ebank.msebank.repositories.AccountTransactionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.ebank.msebank.clients.CustomerRestClient;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -25,14 +26,19 @@ import java.util.UUID;
 public class EbankService {
     private final AccountRepository accountRepository;
     private final AccountTransactionRepository transactionRepository;
+    private final CustomerRestClient customerRestClient;
 
     public List<Account> getAllAccounts() {
-        return accountRepository.findAll();
+        List<Account> accounts = accountRepository.findAll();
+        accounts.forEach(acc -> acc.setCustomer(customerRestClient.findCustomerById(acc.getCustomerId())));
+        return accounts;
     }
 
     public Account getAccountById(String id) {
-        return accountRepository.findById(id)
+        Account account = accountRepository.findById(id)
                 .orElseThrow(() -> new AccountNotFoundException("Account not found: " + id));
+        account.setCustomer(customerRestClient.findCustomerById(account.getCustomerId()));
+        return account;
     }
 
     public Account saveNewAccount(double initialBalance, String currency, AccountType type, String customerId) {
