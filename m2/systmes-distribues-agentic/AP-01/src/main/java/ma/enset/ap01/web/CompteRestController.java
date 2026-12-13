@@ -1,8 +1,8 @@
 package ma.enset.ap01.web;
 
-import ma.enset.ap01.entities.Compte;
-import ma.enset.ap01.repositories.CompteRepository;
-
+import ma.enset.ap01.dto.CompteRequestDTO;
+import ma.enset.ap01.dto.CompteResponseDTO;
+import ma.enset.ap01.services.CompteService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,47 +11,34 @@ import java.util.List;
 @RequestMapping("/api")
 public class CompteRestController {
 
-    private final CompteRepository compteRepository;
+    private final CompteService compteService;
 
-    public CompteRestController(CompteRepository compteRepository) {
-        this.compteRepository = compteRepository;
+    public CompteRestController(CompteService compteService) {
+        this.compteService = compteService;
     }
 
     @GetMapping("/comptes")
-    public List<Compte> getAllComptes() {
-        return compteRepository.findAll();
+    public List<CompteResponseDTO> getAllComptes() {
+        return compteService.getAllComptes();
     }
 
     @GetMapping("/comptes/{id}")
-    public Compte getCompte(@PathVariable Long id) {
-        return compteRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Compte not found"));
+    public CompteResponseDTO getCompte(@PathVariable Long id) {
+        return compteService.getCompte(id);
     }
 
     @PostMapping("/comptes")
-    public Compte saveCompte(@RequestBody Compte compte) {
-        return compteRepository.save(compte);
+    public CompteResponseDTO saveCompte(@RequestBody CompteRequestDTO requestDTO) {
+        return compteService.saveCompte(requestDTO);
     }
 
     @PutMapping("/comptes/{id}")
-    public Compte updateCompte(
-            @PathVariable Long id,
-            @RequestBody Compte compte) {
-
-        Compte existingCompte = compteRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Compte not found"));
-
-        existingCompte.setSolde(compte.getSolde());
-        existingCompte.setDateCreation(compte.getDateCreation());
-        existingCompte.setType(compte.getType());
-
-        return compteRepository.save(existingCompte);
+    public CompteResponseDTO updateCompte(@PathVariable Long id, @RequestBody CompteRequestDTO requestDTO) {
+        return compteService.updateCompte(id, requestDTO);
     }
 
     @DeleteMapping("/comptes/{id}")
     public void deleteCompte(@PathVariable Long id) {
-        compteRepository.deleteById(id);
+        compteService.deleteCompte(id);
     }
 }
