@@ -1,0 +1,22 @@
+type Query {
+    comptesList: [CompteResponseDTO]
+    compteById(id: ID): CompteResponseDTO
+}
+
+type Mutation {
+    addCompte(compte: CompteDTO): CompteResponseDTO
+    updateCompte(id: ID, compte: CompteDTO): CompteResponseDTO
+    deleteCompte(id: ID): Boolean
+}
+
+type CompteResponseDTO {
+    id: ID
+    solde: Float
+    dateCreation: String
+    type: String
+}
+
+input CompteDTO {
+    solde: Float
+    type: String
+}
