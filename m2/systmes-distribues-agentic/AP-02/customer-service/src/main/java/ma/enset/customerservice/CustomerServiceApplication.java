@@ -7,6 +7,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class CustomerServiceApplication {
 
@@ -15,12 +17,16 @@ public class CustomerServiceApplication {
 	}
 
 	@Bean
-	CommandLineRunner commandLineRunner(CustomerRepository customerRepository) {
+	CommandLineRunner start(CustomerRepository customerRepository) {
 		return args -> {
-			customerRepository.save(Customer.builder().name("Mohamed").email("med@gmail.com").build());
-			customerRepository.save(Customer.builder().name("Imane").email("imane@gmail.com").build());
-			customerRepository.save(Customer.builder().name("Yassine").email("yassine@gmail.com").build());
+			customerRepository.saveAll(List.of(
+					Customer.builder().name("Mohamed").email("med@gmail.com").build(),
+					Customer.builder().name("Imane").email("imane@gmail.com").build(),
+					Customer.builder().name("Yassine").email("yassine@gmail.com").build()
+			));
+			customerRepository.findAll().forEach(c ->
+					System.out.println("Customer: " + c.getId() + " - " + c.getName())
+			);
 		};
 	}
-
 }
