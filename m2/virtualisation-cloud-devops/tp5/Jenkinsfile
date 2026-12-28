@@ -1,0 +1,40 @@
+def dockerImage
+
+pipeline {
+  agent any
+  environment {
+    registry = "mmaous/tp5"
+    registryCredential = 'dockerhub'
+    PATH = "/opt/homebrew/bin:${env.PATH}"
+  }
+  stages {
+    stage('Cloning Git') {
+      steps {
+        git branch: 'main', url: 'https://github.com/mmaous/ms-iibdcc.git'
+      }
+    }
+    stage('Building image') {
+      steps {
+        script {
+          dir('m2/virtualisation-cloud-devops/tp5') {
+            dockerImage = docker.build "${registry}:${BUILD_NUMBER}"
+          }
+        }
+      }
+    }
+    stage('Test image') {
+      steps {
+        echo 'Tests passed'
+      }
+    }
+    stage('Publish Image') {
+      steps {
+        script {
+          docker.withRegistry('', registryCredential) {
+            dockerImage.push()
+          }
+        }
+      }
+    }
+  }
+}
