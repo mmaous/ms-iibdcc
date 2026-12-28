@@ -36,5 +36,11 @@ pipeline {
         }
       }
     }
+    stage('Deploy image') {
+      steps {
+        sh "docker rm -f tp5-app || true"
+        sh "docker run -d --name tp5-app -p 8088:80 ${registry}:${BUILD_NUMBER}"
+      }
+    }
   }
 }
